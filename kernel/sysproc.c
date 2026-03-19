@@ -91,3 +91,29 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+// // click the sys call number in p->tracemask
+// // so as to tracing its calling afterwards
+// uint64 
+// sys_trace(void) {
+//   int trace_sys_mask;
+//   argint(0, &trace_sys_mask);
+//   myproc()->tracemask |= trace_sys_mask;
+//   return 0;
+// }
+
+//修改后
+uint64
+sys_trace(void)
+{
+  int mask;
+  struct proc *p = myproc();
+
+  argint(0, &mask);
+  if (mask < 0) {
+    return -1; // Invalid mask
+  }
+  
+  p->tracemask = mask; // Set the trace mask for the process
+  return 0;
+}
