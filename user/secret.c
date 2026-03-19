@@ -13,7 +13,7 @@ main(int argc, char *argv[])
   }
   char *end = sbrk(PGSIZE*32);
   end = end + 9 * PGSIZE;
-  strcpy(end, "my very very very secret pw is:   ");
+  strcpy(end, "my very secret pw is:   ");
   strcpy(end+32, argv[1]);
   exit(0);
 }
