@@ -14,8 +14,8 @@ void superpg_test();
 int
 main(int argc, char *argv[])
 {
-  print_pgtbl();
-  ugetpid_test();
+  print_pgtbl();//OK
+  ugetpid_test();//OK
   print_kpgtbl();
   superpg_test();
   printf("pgtbltest: all tests succeeded\n");
