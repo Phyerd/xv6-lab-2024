@@ -176,3 +176,17 @@ printfinit(void)
   initlock(&pr.lock, "pr");
   pr.locking = 1;
 }
+
+void  
+backtrace(void)
+{
+  printf("backtrace:\n");
+  uint64  curr_fp = r_fp();//根据手册得到当前的栈顶指针
+  uint64  page_bottom = PGROUNDDOWN(curr_fp);//得到当前栈所在的页底指针
+  while(page_bottom < curr_fp && curr_fp < page_bottom + PGSIZE){
+    uint64  ret = *(pte_t *)(curr_fp - 0x08);
+    uint64  pref = *(pte_t *)(curr_fp - 0x10);
+    printf("%p\n",(pte_t *)ret);
+    curr_fp = pref;
+  }
+}
